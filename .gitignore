@@ -1,0 +1,11 @@
+# Compiled map files
+*.ff
+*.sz
+*.sabl
+*.sabs
+*.xpak
+
+# Compiled map folders
+/usermaps/zm_volcano_ou/zone_source/all/
+/usermaps/zm_volcano_ou/zone_source/english/
+/usermaps/zm_volcano_ou/zone_source/loc/

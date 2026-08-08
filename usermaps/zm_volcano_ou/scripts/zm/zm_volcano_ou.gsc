@@ -1,0 +1,132 @@
+#using scripts\codescripts\struct;
+
+#using scripts\shared\array_shared;
+#using scripts\shared\callbacks_shared;
+#using scripts\shared\clientfield_shared;
+#using scripts\shared\compass;
+#using scripts\shared\exploder_shared;
+#using scripts\shared\flag_shared;
+#using scripts\shared\laststand_shared;
+#using scripts\shared\math_shared;
+#using scripts\shared\scene_shared;
+#using scripts\shared\util_shared;
+
+#insert scripts\shared\shared.gsh;
+#insert scripts\shared\version.gsh;
+
+#insert scripts\zm\_zm_utility.gsh;
+
+#using scripts\zm\_load;
+#using scripts\zm\_zm;
+#using scripts\zm\_zm_audio;
+#using scripts\zm\_zm_powerups;
+#using scripts\zm\_zm_utility;
+#using scripts\zm\_zm_weapons;
+#using scripts\zm\_zm_zonemgr;
+
+#using scripts\shared\ai\zombie_utility;
+
+//Perks
+#using scripts\zm\_zm_pack_a_punch;
+#using scripts\zm\_zm_pack_a_punch_util;
+#using scripts\zm\_zm_perk_additionalprimaryweapon;
+#using scripts\zm\_zm_perk_doubletap2;
+#using scripts\zm\_zm_perk_deadshot;
+#using scripts\zm\_zm_perk_juggernaut;
+#using scripts\zm\_zm_perk_quick_revive;
+#using scripts\zm\_zm_perk_sleight_of_hand;
+#using scripts\zm\_zm_perk_staminup;
+
+//Powerups
+#using scripts\zm\_zm_powerup_double_points;
+#using scripts\zm\_zm_powerup_carpenter;
+#using scripts\zm\_zm_powerup_fire_sale;
+#using scripts\zm\_zm_powerup_free_perk;
+#using scripts\zm\_zm_powerup_full_ammo;
+#using scripts\zm\_zm_powerup_insta_kill;
+#using scripts\zm\_zm_powerup_nuke;
+//#using scripts\zm\_zm_powerup_weapon_minigun;
+
+//Traps
+#using scripts\zm\_zm_trap_electric;
+
+#using scripts\zm\zm_usermap;
+
+
+
+
+//Third Party Community Packs
+#using scripts\zm\zm_flamethrower;
+#using scripts\zm\_zm_t4_hud;
+#using scripts\zm\_zm_weap_bo1bouncingbetty;
+#using scripts\_NSZ\nsz_kino_teleporter;
+#using scripts\zm\perks\_zm_perk_phdflopper;
+
+
+
+//*****************************************************************************
+// MAIN
+//*****************************************************************************
+
+function main()
+{
+	zm_usermap::main();
+	level thread zm_theater_vox();
+	level thread nsz_kino_teleporter::init();
+
+	level.weaponrevivetool = getweapon("legacy_syrette");
+	level.start_weapon = (getWeapon("t4_m1911"));
+
+	zm_flamethrower::init();
+	level.random_pandora_box_start = true;
+
+	level._zombie_custom_add_weapons =&custom_add_weapons;
+	
+	
+	//Setup the levels Zombie Zone Volumes
+	level.zones = [];
+	level.zone_manager_init_func =&usermap_test_zone_init;
+	init_zones[0] = "start_zone";
+	level thread zm_zonemgr::manage_zones( init_zones );
+
+	level.pathdist_type = PATHDIST_ORIGINAL;
+}
+
+function usermap_test_zone_init()
+{
+	level flag::init( "always_on" );
+	level flag::set( "always_on" );
+
+	zm_zonemgr::add_adjacent_zone("start_zone", "mainframe_zone", "activate_zone_mainframe");
+	zm_zonemgr::add_adjacent_zone("start_zone", "tunnel_zone", "activate_zone_tunnel");
+	zm_zonemgr::add_adjacent_zone("mainframe_zone", "outside_mainframe_zone", "activate_zone_outside_mainframe");
+	zm_zonemgr::add_adjacent_zone("outside_mainframe_zone", "mainframe_zone", "activate_zone_mainframe");
+	zm_zonemgr::add_adjacent_zone("tunnel_zone", "outside_tunnel_zone", "activate_zone_outside_tunnel");
+	zm_zonemgr::add_adjacent_zone("outside_tunnel_zone", "tunnel_zone", "activate_zone_tunnel");
+	zm_zonemgr::add_adjacent_zone("outside_tunnel_zone", "outside_mainframe_zone", "activate_zone_outside_tunnel");
+	zm_zonemgr::add_adjacent_zone("outside_tunnel_zone", "outside_mainframe_zone", "activate_zone_outside_mainframe");
+	zm_zonemgr::add_adjacent_zone("outside_mainframe_zone", "outside_ancient_grotto_zone");
+	zm_zonemgr::add_adjacent_zone("outside_ancient_grotto_zone", "ancient_grotto_zone");
+	zm_zonemgr::add_adjacent_zone("outside_tunnel_zone", "power_zone", "activate_zone_power");
+	zm_zonemgr::add_adjacent_zone("power_zone", "power_maze_zone", "activate_zone_power_maze");
+	zm_zonemgr::add_adjacent_zone("ancient_grotto_zone", "power_maze_zone");
+	zm_zonemgr::add_adjacent_zone("outside_mainframe_zone", "ancient_grotto_fall_zone", "activate_zone_ancient_grotto");
+	zm_zonemgr::add_adjacent_zone("ancient_grotto_fall_zone", "ancient_grotto_zone");
+}	
+
+function custom_add_weapons()
+{
+	zm_weapons::load_weapon_spec_from_table("gamedata/weapons/zm/zm_levelcommon_weapons.csv", 1);
+}
+
+
+
+
+
+
+
+
+function zm_theater_vox()
+{
+	zm_audio::loadPlayerVoiceCategories("gamedata/audio/zm/zm_theater_vox.csv");
+}

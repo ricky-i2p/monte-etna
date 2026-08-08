@@ -1,0 +1,127 @@
+{
+ "Name" : "zm_volcano_ou",
+ "GameMode" : "mpl",
+ "IsCommon" : false,
+ "Parent" : "",
+ "Overlay" : "",
+ "IsStandalone" : true,
+ "IsProduction" : false,
+ "IsShipped" : false,
+ "DontDeploy" : false,
+ "NoStreamBank" : false,
+ "MapFile" : "",
+ "Standalone" : true,
+ "Builds" : [ "T7" ],
+ "Sources" : [
+ {
+ "Type" : "ALIAS",
+ "Name" : "user_aliases",
+ "Filename" : "user_aliases.csv",
+ "Specs" : [ ] 
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+"Type" : "ALIAS",
+"Name" : "classic_rounds",
+"Filename" : "classic_rounds.csv",
+"Specs" : [ ] 
+},
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_smg_sounds",
+ "Filename" : "t4_smg_sounds.csv",
+ "Specs" : [ ] 
+},
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_bolt_action_sounds",
+ "Filename" : "t4_bolt_action_sounds.csv",
+ "Specs" : [ ] 
+},
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_lmg_sounds",
+ "Filename" : "t4_lmg_sounds.csv",
+ "Specs" : [ ] 
+},
+
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_rifle_sounds",
+ "Filename" : "t4_rifle_sounds.csv",
+ "Specs" : [ ] 
+},
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_pistol_sounds",
+ "Filename" : "t4_pistol_sounds.csv",
+ "Specs" : [ ] 
+},
+
+
+{
+    "Type" : "ALIAS",
+    "Name" : "blundergat_sounds",
+    "Filename" : "blundergat_sounds.csv",
+    "Specs" : [ ] 
+},
+
+{
+ "Type" : "ALIAS",
+ "Name" : "t4_betty_sounds",
+ "Filename" : "t4_betty_sounds.csv",
+ "Specs" : [ ] 
+},
+
+{
+    "Type" : "ALIAS",
+    "Name" : "zm_theater_vox",
+    "Filename" : "zm_theater_vox.csv",
+    "Specs" : [ ] 
+},
+
+{
+    "Type" : "ALIAS",
+    "Name" : "ray_phdflopper",
+    "Filename" : "ray_phdflopper.csv",
+    "Specs" : [ ] 
+},
+
+
+
+
+
+
+
+
+
+
+
+
+{
+ "Type" : "AMBIENT",
+ "Name" : "ambient_mod",
+ "Filename" : "ambient_mod.csv",
+ "Specs" : [
+  "mpl_mod"
+  ]
+},
+]
+}
